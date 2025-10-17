@@ -83,7 +83,7 @@ const cowSlice = createSlice({
         createdAt: new Date().toISOString().split('T')[0],
         lastEventDate: new Date().toISOString().split('T')[0],
       };
-      state.cows.push(newCow);
+      state.cows.unshift(newCow);
     },
     updateCow: (state, action: PayloadAction<Cow>) => {
       const index = state.cows.findIndex(cow => cow.id === action.payload.id);

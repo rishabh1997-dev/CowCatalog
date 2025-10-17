@@ -13,6 +13,7 @@ import { setFilters } from '@redux/cowSlice';
 import CowCard from '@components/CowCard';
 import FilterComponent from '@components/FilterComponent';
 import Button from '@components/Button';
+import Scroller from '@components/Scroller';
 import Styles from '@theme/Styles';
 import { Cow } from '../types/Cow';
 import {moderateScale} from 'react-native-size-matters';
@@ -83,23 +84,27 @@ const CowListScreen: React.FC<CowListScreenProps> = ({ navigation }) => {
           <Text style={styles.addButtonText}>+ Add Cow</Text>
         </TouchableOpacity>
       </View>
-
       <FilterComponent
-        filters={filters}
-        onFiltersChange={handleFiltersChange}
-        availablePens={availablePens}
-      />
-
-      <View style={styles.content}>
-        <FlatList
-          data={filteredCows}
-          renderItem={renderCowItem}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.listContainer}
-          showsVerticalScrollIndicator={false}
-          ListEmptyComponent={renderEmptyState}
+          filters={filters}
+          onFiltersChange={handleFiltersChange}
+          availablePens={availablePens}
         />
-      </View>
+
+      <Scroller style={styles.scrollContainer}>
+      
+
+        <View style={styles.content}>
+          <FlatList
+            data={filteredCows}
+            renderItem={renderCowItem}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.listContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={renderEmptyState}
+            scrollEnabled={false}
+          />
+        </View>
+      </Scroller>
     </SafeAreaView>
   );
 };
@@ -134,6 +139,9 @@ const styles = StyleSheet.create({
     ...Styles.typography.fontMedium,
     ...Styles.typography.fontSizes.medium,
     color: Styles.colors.text.white,
+  },
+  scrollContainer: {
+    flex: 1,
   },
   content: {
     flex: 1,
